@@ -15,7 +15,6 @@
   ~  limitations under the License.
   ~
   -->
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -387,7 +386,7 @@
                     <systemPropertyVariables>
                         <java.util.logging.config.file>${project.build.directory}/test-classes/logging.properties</java.util.logging.config.file>
                     </systemPropertyVariables>
-                    <argLine>-Xms512m -Xmx1024m -XX:MaxPermSize=192m</argLine>
+                    <argLine>-Xms512m -Xmx1024m</argLine>
                 </configuration>
                 <dependencies>
                     <dependency>
