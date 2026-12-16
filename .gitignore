@@ -8,5 +8,11 @@
 /target
 rebel.xml
 
+/.vscode
 /misc
 /node_modules
+
+# Environment or other sensitive files, risk of secrets (but .env.example is fine)
+.env
+.env.*
+!.env.example
