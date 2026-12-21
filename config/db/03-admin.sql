@@ -6,6 +6,6 @@ INSERT INTO public.g_user(
     'Admin',
     'Admin',
     'admin',
-    '5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8',
+    'd033e22ae348aeb5660fc2140aec35850c4da997', -- "admin"
     1.0
 );
