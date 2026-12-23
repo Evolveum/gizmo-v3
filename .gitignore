@@ -3,14 +3,15 @@
 .project
 
 *.iml
-.idea
+.idea/
 
-/target
+/logs/
+/target/
 rebel.xml
 
 /.vscode
 /misc
-/node_modules
+/node_modules/
 
 # Environment or other sensitive files, risk of secrets (but .env.example is fine)
 .env

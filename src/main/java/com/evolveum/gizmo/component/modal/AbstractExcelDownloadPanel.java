@@ -56,7 +56,9 @@ public abstract class AbstractExcelDownloadPanel extends SimplePanel<ReportFilte
                 .setDeleteAfterDownload(true);
 
 
-        export.add(new AttributeAppender("onclick", Model.of("$('.modal.show').modal('hide');"), ";"));
+        export.add(new AttributeAppender("onclick", Model.of(
+            "var m = document.querySelector('.modal.show'); if (m) { bootstrap.Modal.getOrCreateInstance(m).hide(); }"
+        ), ";"));
         form.add(export);
     }
 
