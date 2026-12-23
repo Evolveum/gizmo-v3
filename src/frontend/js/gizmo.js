@@ -15,8 +15,7 @@
  *
  */
 
-import '../../../node_modules/popper.js/dist/umd/popper';
-import '../../../node_modules/admin-lte/plugins/bootstrap/js/bootstrap';
+import * as bootstrap from '../../../node_modules/bootstrap';
 import '../../../node_modules/admin-lte/dist/js/adminlte';
 
 import '../../../node_modules/bootstrap-select';
@@ -30,8 +29,6 @@ import '../../../node_modules/select2/dist/js/select2';
 
 import '../../../node_modules/sparklines';
 
-import '../../../node_modules/admin-lte/plugins/bootstrap-switch/js/bootstrap-switch';
-
 import interactionPlugin from '@fullcalendar/interaction';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
@@ -44,6 +41,7 @@ window.interactionPlugin = interactionPlugin;
 window.dayGridPlugin = dayGridPlugin;
 window.timeGridPlugin = timeGridPlugin;
 window.listPlugin = listPlugin;
+window.bootstrap = bootstrap;
 
 
 

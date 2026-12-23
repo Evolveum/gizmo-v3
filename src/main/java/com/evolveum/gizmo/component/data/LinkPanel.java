@@ -35,7 +35,7 @@ public class LinkPanel extends Panel {
     public LinkPanel(String id, IModel<String> label) {
         super(id);
 
-        AjaxLink link = new AjaxLink(ID_LINK) {
+        AjaxLink<?> link = new AjaxLink<>(ID_LINK) {
 
             @Override
             public void onClick(AjaxRequestTarget target) {
