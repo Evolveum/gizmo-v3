@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  ~  Copyright (C) 2023 Evolveum
+  ~  Copyright (C) 2026 Evolveum
   ~
   ~  Licensed under the Apache License, Version 2.0 (the "License");
   ~  you may not use this file except in compliance with the License.
@@ -23,11 +23,9 @@
         <encoder>
             <pattern>%date [%thread] %-5level \(%logger{46}\): %message%n</pattern>
         </encoder>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>target/gizmo.log.%d{yyyy-MM-dd}</fileNamePattern>
-            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
-                <maxFileSize>100MB</maxFileSize>
-            </timeBasedFileNamingAndTriggeringPolicy>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>target/gizmo.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
             <maxHistory>20</maxHistory>
         </rollingPolicy>
     </appender>
@@ -38,7 +36,7 @@
 
     <logger name="org.hibernate.engine.jdbc.spi.SqlExceptionHelper" level="OFF"/>
     <logger name="org.hibernate.SQL" level="DEBUG"/>
-    <logger name="sk.lazyman.gizmo" level="TRACE"/>
+    <logger name="com.evolveum.gizmo" level="TRACE"/>
 </configuration>
 
 

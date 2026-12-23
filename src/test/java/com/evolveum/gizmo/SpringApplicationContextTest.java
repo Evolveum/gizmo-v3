@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2023 Evolveum
+ *  Copyright (C) 2026 Evolveum
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
  *  you may not use this file except in compliance with the License.
@@ -17,100 +17,51 @@
 
 package com.evolveum.gizmo;
 
-import org.hibernate.boot.Metadata;
-import org.hibernate.boot.MetadataSources;
-import org.hibernate.boot.registry.StandardServiceRegistry;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
-import org.springframework.core.io.support.ResourcePatternResolver;
-import org.springframework.core.type.classreading.CachingMetadataReaderFactory;
-import org.springframework.core.type.classreading.MetadataReader;
-import org.springframework.core.type.classreading.MetadataReaderFactory;
+import static org.testng.Assert.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import jakarta.persistence.EntityManagerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.util.ClassUtils;
-import org.springframework.util.SystemPropertyUtils;
 import org.testng.annotations.Test;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Properties;
-
-import static org.testng.AssertJUnit.assertNotNull;
+import com.evolveum.gizmo.data.User;
+import com.evolveum.gizmo.repository.UserRepository;
 
 /**
- * @author lazyman
+ * Smoke test that boots the whole application context (web, security, JPA,
+ * repositories) against an in-memory H2 database and checks the essentials:
+ * the entity manager is created, the domain model is picked up by the
+ * persistence unit and the Spring Data repositories are wired.
  */
-@ContextConfiguration(locations = {
-        "classpath:ctx-test.xml"})
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:gizmo-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.datasource.username=sa",
+        "spring.datasource.password="
+})
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 public class SpringApplicationContextTest extends BaseTest {
 
+    @Autowired
+    private UserRepository userRepository;
+
     @Test
-    public void initApplicationContext() throws Exception {
+    public void initApplicationContext() {
         assertNotNull(sessionFactoryBean);
 
-        createSQLSchema("./target/postgresql-schema.sql");
-    }
+        EntityManagerFactory entityManagerFactory = sessionFactoryBean.getObject();
+        assertNotNull(entityManagerFactory);
 
-    private void createSQLSchema(String fileName) throws Exception {
-        org.hibernate.cfg.Configuration configuration = new Configuration();
-        Properties properties = new Properties();
-        properties.putAll(sessionFactoryBean.getJpaPropertyMap());
-        configuration.setProperties(properties);
+        Set<Class<?>> entityClasses = new HashSet<>();
+        entityManagerFactory.getMetamodel().getEntities()
+                .forEach(entityType -> entityClasses.add(entityType.getJavaType()));
+        assertFalse(entityClasses.isEmpty(), "No entity classes found in the persistence unit");
+        assertTrue(entityClasses.contains(User.class), "User entity is missing from the persistence unit");
 
-//        AbstractQuerydslProcessor
-
-        StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
-                .applySettings(properties).build();
-        MetadataSources sources = new MetadataSources(registry);
-        List<Class> classes = listClasses("sk.lazyman.gizmo.data");
-        classes.forEach(clazz -> sources.addAnnotatedClass(clazz));
-
-
-
-        Metadata metadata = sources.getMetadataBuilder().build();
-
-        System.out.println("Dialect: " + properties.getProperty("hibernate.dialect"));
-        System.out.println("naming strategy: " + properties.getProperty("hibernate.ejb.naming_strategy"));
-
-        addAnnotatedClasses("sk.lazyman.gizmo.data", configuration);
-
-//        SchemaExport export = new SchemaExport();
-//        export.setOutputFile(fileName);
-//        export.setDelimiter(";");
-//        export.create(EnumSet.of(TargetType.SCRIPT, TargetType.STDOUT), metadata);
-
-    }
-
-    private void addAnnotatedClasses(String packageName, Configuration configuration) throws Exception {
-        List<Class> classes = listClasses(packageName);
-        for (Class clazz : classes) {
-            configuration.addAnnotatedClass(clazz);
-        }
-    }
-
-    private List<Class> listClasses(String basePackage) throws IOException, ClassNotFoundException {
-        ResourcePatternResolver resourcePatternResolver = new PathMatchingResourcePatternResolver();
-        MetadataReaderFactory metadataReaderFactory = new CachingMetadataReaderFactory(resourcePatternResolver);
-
-        List<Class> candidates = new ArrayList<>();
-        String packageSearchPath = ResourcePatternResolver.CLASSPATH_ALL_URL_PREFIX +
-                resolveBasePackage(basePackage) + "/" + "**/*.class";
-        Resource[] resources = resourcePatternResolver.getResources(packageSearchPath);
-        for (Resource resource : resources) {
-            if (resource.isReadable()) {
-                MetadataReader metadataReader = metadataReaderFactory.getMetadataReader(resource);
-                candidates.add(Class.forName(metadataReader.getClassMetadata().getClassName()));
-            }
-        }
-        return candidates;
-    }
-
-    private String resolveBasePackage(String basePackage) {
-        return ClassUtils.convertClassNameToResourcePath(SystemPropertyUtils.resolvePlaceholders(basePackage));
+        assertNotNull(userRepository);
     }
 }

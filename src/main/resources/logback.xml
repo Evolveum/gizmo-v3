@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  ~  Copyright (C) 2023 Evolveum
+  ~  Copyright (C) 2026 Evolveum
   ~
   ~  Licensed under the Apache License, Version 2.0 (the "License");
   ~  you may not use this file except in compliance with the License.
@@ -38,9 +38,8 @@
 
     <logger name="org.hibernate.engine.jdbc.spi.SqlExceptionHelper" level="OFF"/>
     <!--<logger name="org.hibernate.SQL" level="DEBUG"/>-->
-    <logger name="sk.lazyman.gizmo" level="DEBUG"/>
+    <logger name="com.evolveum.gizmo" level="DEBUG"/>
     <logger name="org.springframework.web.servlet.config" level="DEBUG"/>
-    <!--<logger name="sk.lazyman.gizmo.security" level="DEBUG"/>-->
 </configuration>
 
 
